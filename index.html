@@ -460,7 +460,7 @@ const GAME_DATA = {
     ]
   },
   itemsMeta: {
-    social_worker_card: { name: "社工陪同卡", icon: "🤝", desc: "未成年時可代替家長同意書，解鎖租屋與求職限制。" },
+    social_worker_card: { name: "社工陪同卡", icon: "🤝", desc: "在遊戲中解鎖租屋練習。現實中，你可以找社工一起確認租屋或打工要準備什麼；這張卡不是租屋同意書，也不是就業證明。" },
     good_citizen_card: { name: "良民證（保釋卡）", icon: "📜", desc: "面對深夜臨檢或特定求職時的安心證明。" },
     health_insurance: { name: "健保防護", icon: "🏥", desc: "按時繳納健保，生病就醫時可大幅減少醫療花費。" },
     accident_insurance: { name: "意外險護盾", icon: "⛑️", desc: "發生通勤擦撞或意外時，大幅減輕修車與醫療開銷。" },
@@ -498,10 +498,10 @@ const GAME_DATA = {
               q: "你還沒滿 18 歲，去租屋或找工作時，房東和老闆都要求「家長同意書」，但你無法聯絡原生家庭，這時可以找誰？",
               options: [
                 {
-                  text: "聯繫 CCSA 或社福中心社工，申請「社工陪同」協助溝通",
+                  text: "找 CCSA 或社福中心的社工，一起確認需要的文件，也可以請社工協助溝通",
                   isCorrect: true,
                   effects: { addItem: "social_worker_card", mood: 10, ccsa: { "關係網絡": 25, "問題解決": 20 } },
-                  feedback: "獲得【社工陪同卡】！自立不是要你一個人扛下所有事，當原生家庭無法支持時，社工就是你的合法後盾。"
+                  feedback: "獲得【社工陪同卡】！你不用自己扛。如果你滿 15 歲、還沒滿 18 歲，沒有法定代理人，或對方不能或不適合代你處理，可以請社工協助向地方社政主管機關申請證明。有了這份證明，雇主可以不用備存法定代理人同意書。租屋要另外確認，不適用這份就業證明。"
                 },
                 {
                   text: "自己拿別人的印章偽造一張同意書",
@@ -733,7 +733,7 @@ const GAME_DATA = {
         {
           id: "rent_house",
           title: "租屋看房與合約實戰",
-          requirement: "每次隨機抽 2 題｜需滿 18 歲或持有【社工陪同卡】",
+          requirement: "每次隨機抽 2 題｜遊戲解鎖：滿 18 歲或持有【社工陪同卡】",
           drawCount: 2,
           reqAgeOrItem: { minAge: 18, altItem: "social_worker_card" },
           questions: [
@@ -929,19 +929,19 @@ const GAME_DATA = {
               ]
             },
             {
-              q: "去餐廳打工第一天，老闆說：「你是兼職工讀生，公司不用幫你保勞保啦！」這是真的嗎？",
+              q: "去一家有登記的餐廳打工，老闆說：「你是兼職工讀生，不用幫你加職災保險啦！」這是真的嗎？",
               options: [
                 {
-                  text: "假的！就算只打工一天，雇主也必須依法申報勞保（職災保險）與提繳 6% 勞退",
+                  text: "不對。有登記的餐廳應在你到職當天申報職災保險，即使只打工一天也一樣。",
                   isCorrect: true,
                   effects: { money: 2600, security: 10, ccsa: { "就業能力": 25, "自理生活": 15 } },
-                  feedback: "超關鍵的職場常識！如果沒保勞保，上班途中車禍或切傷手就沒有職災給付，到職當天一定要確認有沒有加保！"
+                  feedback: "到職當天可以主動確認有沒有加保。如果你受僱於依法必須投保的單位，雇主沒幫你加保，遇到職災仍可向勞保局申請給付。先保留排班、薪資或就醫等紀錄，需要時可以請信任的大人或社工幫忙。"
                 },
                 {
                   text: "好像有道理，兼職本來就沒有保險吧",
                   isCorrect: false,
                   effects: { health: -8, ccsa: { "就業能力": 5 } },
-                  feedback: "別被話術騙了！不管正職還是兼職工讀生，都有權利享有職業災害保險與勞退提繳喔。"
+                  feedback: "兼職不代表沒有職災保障。受僱於依法必須投保的單位，雇主應在你到職當天申報職災保險。"
                 }
               ]
             }
@@ -2574,7 +2574,7 @@ function renderIslandPanel(isl) {
     if (lockedByAge) {
       actionHTML = `
         <div class="mt-2.5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-800 space-y-2">
-          <div>🔒 你目前 <b>${state.age} 歲</b>，一般房東需要家長同意書或社工陪同才能簽約。</div>
+          <div>🔒 你目前 <b>${state.age} 歲</b>，可以先拿社工陪同卡，解鎖遊戲裡的租屋練習。現實中，簽租約前可以找社工一起確認需要的文件。</div>
           <button onclick="selectIslandById('resources')" class="clay-btn px-3 py-1.5 rounded-lg bg-emerald-500 text-white font-bold">飛去「啟・領航廣場」拿社工陪同卡 →</button>
         </div>
       `;
